@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Shrikhand&display=swap');
+@import 'tailwindcss' source(none);
+@source './**/*.{ts,tsx}';
+
+@theme {
+  --font-display: 'Shrikhand', 'Cooper Black', ui-serif, Georgia, serif;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fff3dc;
+  --color-cocoa: #3a2114;
+  --color-tomato: #cf4520;
+  --color-mustard: #f5b83d;
+  --color-pink: #f7b3c2;
+  --color-coral: #f39672;
+  --color-sage: #a9bf7a;
+
+  --animate-bob: bob 3.2s ease-in-out infinite alternate;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+
+  @keyframes bob {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -10px;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-cream font-sans text-cocoa antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-[3px] outline-offset-3 outline-cocoa;
+  }
+
+  ::selection {
+    @apply bg-tomato text-cream;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* "none" rather than a near-zero duration: a tiny duration on every element
+       also delays inherited properties such as visibility, which stops focus
+       moving into the bag drawer as it opens. */
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-cocoa px-7 text-sm font-semibold text-cream transition-[rotate,scale] duration-200 hover:scale-105 hover:-rotate-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:rotate-0;
+  }
+
+  .btn-cream {
+    @apply bg-cream text-cocoa;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full bg-cream/70 px-3.5 py-1.5 text-xs font-semibold tracking-wide;
+  }
+
+  .link {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-wavy;
+  }
+}

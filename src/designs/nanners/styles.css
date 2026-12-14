@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap');
+@import 'tailwindcss' source(none);
+@source './**/*.{ts,tsx}';
+
+@theme {
+  --font-display: 'Bagel Fat One', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #fff9ea;
+  --color-ink: #17150f;
+  --color-nana: #ffd43b;
+  --color-pink: #ff7da0;
+  --color-mint: #62d9b3;
+  --color-blue: #8a9bff;
+
+  --shadow-hard: 6px 6px 0 0 var(--color-ink);
+  --shadow-hard-sm: 3px 3px 0 0 var(--color-ink);
+
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-wiggle: wiggle 0.6s ease-in-out;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    25% {
+      rotate: -5deg;
+    }
+    75% {
+      rotate: 5deg;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-[3px] outline-offset-2 outline-ink;
+  }
+
+  ::selection {
+    @apply bg-ink text-nana;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* "none" rather than a near-zero duration: a tiny duration on every element
+       also delays inherited properties such as visibility, which stops focus
+       moving into the bag drawer as it opens. */
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Chunky button that presses into its own shadow. */
+  .btn {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink px-6 text-sm font-bold shadow-hard-sm transition-[translate,box-shadow,background-color] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_var(--color-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:hover:translate-0;
+  }
+
+  .btn-ink {
+    @apply bg-ink text-paper;
+  }
+
+  .btn-pink {
+    @apply bg-pink text-ink;
+  }
+
+  .btn-paper {
+    @apply bg-paper text-ink;
+  }
+
+  .sticker {
+    @apply inline-flex items-center rounded-full border-2 border-ink px-3 py-1 text-xs font-bold tracking-wide uppercase;
+  }
+
+  .card {
+    @apply rounded-3xl border-2 border-ink shadow-hard;
+  }
+}

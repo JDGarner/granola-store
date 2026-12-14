@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap');
+@import 'tailwindcss' source(none);
+@source './**/*.{ts,tsx}';
+
+@theme {
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #f8f3ea;
+  --color-oat: #efe6d6;
+  --color-line: #e0d5c1;
+  --color-ink: #2b2219;
+  --color-bark: #6b5d4d;
+  --color-toast: #8c5a2e;
+  --color-banana: #f0c75e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-toast;
+  }
+
+  ::selection {
+    @apply bg-banana text-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* "none" rather than a near-zero duration: a tiny duration on every element
+       also delays inherited properties such as visibility, which stops focus
+       moving into the bag drawer as it opens. */
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-cream hover:bg-toast;
+  }
+
+  .btn-outline {
+    @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.18em] text-bark uppercase;
+  }
+
+  .link-underline {
+    @apply underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
