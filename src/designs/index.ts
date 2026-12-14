@@ -16,7 +16,7 @@ export const designs = {
 
 export type DesignId = keyof typeof designs
 
-export const DEFAULT_DESIGN: DesignId = 'bunch'
+export const DEFAULT_DESIGN: DesignId = 'peelgood'
 
 const STORAGE_KEY = 'granola-design'
 
