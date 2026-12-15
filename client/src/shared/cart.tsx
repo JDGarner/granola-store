@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { getCatalogItem } from './catalog'
 import type { Slug } from './catalog'
 
@@ -15,11 +16,14 @@ type CartContextValue = {
   add: (slug: Slug, qty?: number) => void
   setQty: (slug: Slug, qty: number) => void
   remove: (slug: Slug) => void
+  clear: () => void
 }
 
 // Shared by every design, so the bag survives switching between them.
 const STORAGE_KEY = 'granola-cart'
 export const MAX_QTY = 12
+// The server sends customers who back out of payment to /?basket=open
+const OPEN_PARAM = 'basket'
 
 const CartContext = createContext<CartContextValue | null>(null)
 
@@ -40,7 +44,19 @@ const clamp = (qty: number) => Math.min(MAX_QTY, Math.max(1, qty))
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>(loadLines)
-  const [isOpen, setIsOpen] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [isOpen, setIsOpen] = useState(() => searchParams.has(OPEN_PARAM))
+
+  useEffect(() => {
+    if (!searchParams.has(OPEN_PARAM)) return
+    setSearchParams(
+      (params) => {
+        params.delete(OPEN_PARAM)
+        return params
+      },
+      { replace: true },
+    )
+  }, [searchParams, setSearchParams])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lines))
@@ -67,6 +83,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((line) => line.slug !== slug))
   }, [])
 
+  const clear = useCallback(() => setLines([]), [])
+
   const open = useCallback(() => setIsOpen(true), [])
   const close = useCallback(() => setIsOpen(false), [])
 
@@ -84,8 +102,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       setQty,
       remove,
+      clear,
     }),
-    [lines, isOpen, open, close, add, setQty, remove],
+    [lines, isOpen, open, close, add, setQty, remove, clear],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

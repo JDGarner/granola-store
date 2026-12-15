@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../../../shared/cart'
 import { formatPrice } from '../../../shared/catalog'
+import { useCheckout } from '../../../shared/checkout'
 import { useDialog } from '../../../shared/hooks'
 import { getFlavour } from '../flavours'
 import { Stepper } from './Stepper'
@@ -10,6 +11,7 @@ export function CartDrawer() {
   const cart = useCart()
   const { count, subtotal, isOpen, close, setQty, remove } = cart
   const panelRef = useDialog<HTMLDivElement>(isOpen, close)
+  const { checkout, isPending, failed } = useCheckout()
   const lines = cart.lines.flatMap(({ slug, qty }) => {
     const flavour = getFlavour(slug)
     return flavour ? [{ flavour, qty }] : []
@@ -108,10 +110,14 @@ export function CartDrawer() {
                 <p className="font-display text-3xl tabular-nums">{formatPrice(subtotal)}</p>
               </div>
               <p className="mt-1 text-xs">Shipping and taxes calculated at checkout.</p>
-              <button type="button" disabled className="btn mt-4 w-full">
-                Checkout
+              <button type="button" onClick={checkout} disabled={isPending} className="btn mt-4 w-full">
+                {isPending ? 'One moment…' : 'Checkout'}
               </button>
-              <p className="mt-3 text-center text-xs">Checkout isn't connected in this prototype.</p>
+              {failed && (
+                <p role="alert" className="mt-3 text-center text-xs">
+                  Checkout didn't start. Please try again.
+                </p>
+              )}
             </div>
           </>
         )}

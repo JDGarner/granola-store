@@ -5,6 +5,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
+import { OrderSuccess } from './pages/OrderSuccess'
 import { ProductPage } from './pages/ProductPage'
 import './styles.css'
 
@@ -24,6 +25,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products/:slug" element={<ProductPage />} />
+          <Route path="/order/success" element={<OrderSuccess />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
