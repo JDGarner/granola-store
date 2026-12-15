@@ -1,0 +1,4 @@
+.env
+bin/
+.idea
+granola-store-server
